@@ -1,21 +1,19 @@
 # Phishing TLD Indonesia Crawler
 
-Script ini mengambil data URL phishing dari beberapa sumber publik, lalu menyaring URL yang berakhiran TLD Indonesia (contoh: `.id`, `.co.id`, `.ac.id`, dan lainnya).
+Crawler ini mengumpulkan data URL phishing dari beberapa sumber publik, lalu memfilter URL yang termasuk TLD Indonesia. Hasil akhirnya disimpan dalam bentuk bersih tanpa `http://` atau `https://`, agar sesuai dengan kebutuhan riset dan analisis lanjutan.
 
-Hasil akhir disimpan ke file `.txt` dengan nama otomatis yang berisi jumlah data dan timestamp.
-
-## Fitur
+## Ringkasan
 
 - Mengambil data dari beberapa feed phishing sekaligus.
-- Mendukung format feed `txt`, `csv`, dan `json`.
-- Retry otomatis hingga 3 kali jika request gagal.
-- Filter hanya URL dengan TLD Indonesia.
-- Menghapus duplikat dan mengurutkan hasil.
-- Menyimpan output ke file teks dengan nama dinamis.
+- Mendukung format input `txt`, `csv`, dan `json`.
+- Melakukan retry otomatis jika request gagal.
+- Memfilter hanya URL dengan TLD Indonesia.
+- Menyimpan hasil yang sudah dibersihkan tanpa protocol.
+- Menghapus duplikasi dan mengurutkan hasil sebelum disimpan.
 
-## Sumber Feed
+## Sumber Data
 
-Crawler ini menggunakan feed berikut:
+Crawler ini mengambil data dari sumber berikut:
 
 1. Phishing.Database (main)
 2. Phishing.Database (mitchellkrogza)
@@ -24,16 +22,37 @@ Crawler ini menggunakan feed berikut:
 5. PhishTank CSV
 6. PhishStats Recent
 
+## Referensi TLD Indonesia
+
+Daftar TLD Indonesia diambil berdasarkan referensi domain yang tersedia di PANDI.id.
+
+## Struktur Hasil
+
+Output disimpan sebagai file `.txt` dengan nama otomatis yang berisi jumlah data dan timestamp.
+
+Contoh nama file:
+
+```text
+phishing_{jumlah-data}-data_tld_id_{timestamp}.txt
+```
+
+Contoh bentuk URL hasil:
+
+```text
+example.com
+login.bank.co.id
+subdomain.domain.id
+```
+
 ## Kebutuhan
 
-- Python 3.8+
+- Python 3.8 atau lebih baru
 - Library Python:
   - `requests`
 
 ## Instalasi
 
-1. Masuk ke folder proyek.
-2. Install dependensi:
+Masuk ke folder proyek, lalu install dependensi berikut:
 
 ```bash
 pip install requests
@@ -41,44 +60,28 @@ pip install requests
 
 ## Cara Menjalankan
 
-Jalankan script:
+Jalankan script berikut:
 
 ```bash
 python crawler.py
 ```
 
-## Output
+## Alur Kerja
 
-Script akan:
-
-- Menampilkan jumlah URL TLD Indonesia dari setiap feed.
-- Menampilkan daftar URL hasil gabungan (unik).
-- Membuat file output seperti:
-
-```text
-phishing_125-data_tld_id_2026-01-05_14-30-22.txt
-```
-
-Format nama file:
-
-```text
-phishing_{jumlah_data}-data_tld_id_{YYYY-MM-DD_HH-MM-SS}.txt
-```
-
-## Cara Kerja Singkat
-
-1. Ambil data dari tiap feed.
-2. Parse isi feed sesuai tipenya (`txt`, `csv`, `json`).
-3. Cek setiap URL apakah termasuk TLD Indonesia.
-4. Gabungkan semua hasil.
-5. Hapus duplikat, urutkan, lalu simpan ke file.
+1. Mengambil data dari setiap feed.
+2. Membaca isi feed sesuai formatnya (`txt`, `csv`, atau `json`).
+3. Memeriksa apakah URL termasuk TLD Indonesia.
+4. Menggabungkan seluruh hasil.
+5. Membersihkan URL agar tanpa protocol.
+6. Menghapus duplikasi, mengurutkan hasil, lalu menyimpannya ke file.
 
 ## Catatan
 
-- Tidak semua feed selalu aktif atau bisa diakses setiap saat.
-- Jika feed gagal diakses, script akan mencoba ulang otomatis.
-- Jumlah data dapat berubah setiap kali dijalankan, tergantung kondisi feed real-time.
+- Tidak semua feed selalu aktif atau dapat diakses setiap saat.
+- Jika request gagal, script akan mencoba ulang hingga tiga kali.
+- Jumlah data dapat berubah setiap kali script dijalankan, tergantung kondisi feed saat itu.
+- Karena hasil digunakan untuk riset, format output dibuat sederhana agar mudah diproses ulang.
 
 ## Disclaimer
 
-Data feed berasal dari pihak ketiga dan digunakan untuk kebutuhan riset, edukasi, serta analisis keamanan siber. Gunakan secara etis dan sesuai hukum yang berlaku.
+Data berasal dari pihak ketiga dan digunakan untuk kebutuhan riset, edukasi, serta analisis keamanan siber. Gunakan secara etis dan sesuai hukum yang berlaku.

@@ -44,7 +44,10 @@ tld_indonesia = [
     ".web.id", 
     ".ponpes.id", 
     ".desa.id",  
-    ".mil.id" 
+    ".mil.id",
+    ".ᬩᬮᬶ.id",
+    ".ai.id",
+    ".kop.id"
     ]
 
 def process_feed(feed_info):
